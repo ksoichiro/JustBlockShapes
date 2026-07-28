@@ -9,6 +9,10 @@ neoForge {
         client {
             client()
         }
+        server {
+            server()
+            gameDirectory = file('run/server')
+        }
     }
 
     mods {
