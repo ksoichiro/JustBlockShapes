@@ -30,11 +30,13 @@ public class RuntimeResourceGenerator {
 
                 String handleTexture = null;
                 if (variant == VariantType.DOOR) {
-                    // Door handle textures are generated on-demand by DynamicCompatPack
-                    // when used with NeoForge 26.1 (vanilla textures not on classpath).
-                    // Just register the handle texture ID here.
+                    // Register the handle texture lazily so it is listed for the block
+                    // atlas (directory source) but only generated when the atlas reads it.
                     String handleId = "door_handle_" + baseBlockId;
                     handleTexture = MOD_ID + ":block/" + handleId;
+                    pack.addLazyResource(PackType.CLIENT_RESOURCES,
+                        Identifier.fromNamespaceAndPath(MOD_ID, "textures/block/" + handleId + ".png"),
+                        () -> generateHandleTexture(texture));
                 }
 
                 generateBlockstate(pack, blockId, variant);
@@ -66,6 +68,26 @@ public class RuntimeResourceGenerator {
      * Resolves the base texture for vanilla blocks.
      * Some vanilla blocks use a different texture than their block ID would suggest.
      */
+    /**
+     * Generates a door handle PNG tinted from the base texture, falling back to the
+     * mod's fixed handle PNG so the atlas never gets an unreadable listed entry.
+     */
+    private static byte[] generateHandleTexture(String baseTexture) {
+        byte[] png = DoorHandleTextureGenerator.generate(baseTexture);
+        if (png != null) {
+            return png;
+        }
+        String fallbackPath = "/assets/" + MOD_ID + "/textures/block/door_handle.png";
+        try (java.io.InputStream is = RuntimeResourceGenerator.class.getResourceAsStream(fallbackPath)) {
+            if (is != null) {
+                return is.readAllBytes();
+            }
+        } catch (java.io.IOException ignored) {
+            // Fall through to the empty result below
+        }
+        return new byte[0];
+    }
+
     static String getVanillaTexture(String baseBlockId) {
         return switch (baseBlockId) {
             case "quartz_block" -> "minecraft:block/quartz_block_side";
