@@ -161,6 +161,7 @@ tasks.register('gameTestAll') {
     doLast {
         // Each entry: [version, [list of tasks]]
         // NeoForge GameTest is not available for 1.21.9+ (NeoForge launch.cfg missing launchTarget)
+        // 26.1 is omitted: its only enabled platform is NeoForge, so there is no :fabric project
         def versionGroups = [
             [version: '1.21.1', tasks: [':fabric:runGameTest', ':neoforge:runGameTest']],
             [version: '1.21.3', tasks: [':fabric:runGameTest', ':neoforge:runGameTest']],
@@ -172,7 +173,6 @@ tasks.register('gameTestAll') {
             [version: '1.21.9', tasks: [':fabric:runGameTest']],
             [version: '1.21.10', tasks: [':fabric:runGameTest']],
             [version: '1.21.11', tasks: [':fabric:runGameTest']],
-            [version: '26.1', tasks: [':fabric:runGameTest']],
             [version: '26.1.1', tasks: [':fabric:runGameTest']],
             [version: '26.1.2', tasks: [':fabric:runGameTest']],
             [version: '26.2', tasks: [':fabric:runGameTest']],
