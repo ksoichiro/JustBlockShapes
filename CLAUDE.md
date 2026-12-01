@@ -21,7 +21,7 @@ Supported versions:
 - 1.21.1, 1.21.3–1.21.11: Fabric, NeoForge, Forge
 - 1.20.1: Fabric, Forge
 - 26.1: NeoForge (Fabric/Forge blocked by upstream issues)
-- 26.1.1, 26.1.2, 26.2: Fabric, NeoForge, Forge
+- 26.1.1, 26.1.2, 26.2, 26.3: Fabric, NeoForge, Forge
 
 ## Build Commands
 
@@ -93,6 +93,11 @@ Supported versions:
 
 **1.21.11:**
 - `ResourceLocation` renamed to `Identifier`
+
+**26.3:**
+- `Pack.ResourcesSupplier` methods `openPrimary`/`openFull` replaced by `openMetadata(PackLocationInfo)` (returns `PackMetadataResources`) and `openResources(PackLocationInfo, Metadata)` (returns `Stream<PackResources>`)
+- `minecraft:recipe_unlocked` advancement trigger condition key renamed `recipe` → `recipes` (old key fails registry loading)
+- ModDevGradle 2.0.148+ required (older versions fail to generate NeoForge 26.3 Minecraft artifacts)
 
 **1.21.1 vs 1.20.1:**
 - ResourceLocation: 1.21 uses `fromNamespaceAndPath()`, 1.20.1 uses constructor
