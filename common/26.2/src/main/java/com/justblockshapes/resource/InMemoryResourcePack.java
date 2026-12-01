@@ -19,6 +19,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 /**
@@ -29,11 +30,13 @@ public abstract class InMemoryResourcePack implements PackResources {
 
     private final PackLocationInfo locationInfo;
     private final Map<PackType, Map<Identifier, byte[]>> resources = new HashMap<>();
+    private final Map<PackType, Map<Identifier, Supplier<byte[]>>> lazyResources = new HashMap<>();
 
     protected InMemoryResourcePack(PackLocationInfo locationInfo) {
         this.locationInfo = locationInfo;
         for (PackType type : PackType.values()) {
             resources.put(type, new HashMap<>());
+            lazyResources.put(type, new HashMap<>());
         }
     }
 
@@ -43,6 +46,26 @@ public abstract class InMemoryResourcePack implements PackResources {
 
     public void addBinaryResource(PackType type, Identifier location, byte[] data) {
         resources.get(type).put(location, data);
+    }
+
+    /**
+     * Registers a resource whose content is produced on first read.
+     * Unlike resources served only from getResource(), lazy resources are
+     * also reported by listResources(), so directory-based atlas sources
+     * pick them up.
+     */
+    public void addLazyResource(PackType type, Identifier location, Supplier<byte[]> generator) {
+        lazyResources.get(type).put(location, new Supplier<>() {
+            private byte[] cached;
+
+            @Override
+            public synchronized byte[] get() {
+                if (cached == null) {
+                    cached = generator.get();
+                }
+                return cached;
+            }
+        });
     }
 
     @Nullable
@@ -58,6 +81,10 @@ public abstract class InMemoryResourcePack implements PackResources {
         if (data != null) {
             return () -> new ByteArrayInputStream(data);
         }
+        Supplier<byte[]> lazy = lazyResources.get(type).get(location);
+        if (lazy != null) {
+            return () -> new ByteArrayInputStream(lazy.get());
+        }
         return null;
     }
 
@@ -70,11 +97,19 @@ public abstract class InMemoryResourcePack implements PackResources {
                 output.accept(location, () -> new ByteArrayInputStream(data));
             }
         });
+        lazyResources.get(type).forEach((location, lazy) -> {
+            if (location.getNamespace().equals(namespace)
+                && location.getPath().startsWith(path)) {
+                output.accept(location, () -> new ByteArrayInputStream(lazy.get()));
+            }
+        });
     }
 
     @Override
     public Set<String> getNamespaces(PackType type) {
-        return resources.get(type).keySet().stream()
+        return java.util.stream.Stream.concat(
+                resources.get(type).keySet().stream(),
+                lazyResources.get(type).keySet().stream())
             .map(Identifier::getNamespace)
             .collect(Collectors.toSet());
     }

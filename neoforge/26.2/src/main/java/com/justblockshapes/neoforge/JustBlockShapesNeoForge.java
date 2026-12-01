@@ -4,9 +4,11 @@ import com.justblockshapes.Compat;
 import com.justblockshapes.JustBlockShapes;
 import com.justblockshapes.ModBlocks;
 import com.justblockshapes.ModBlocks.VariantType;
+import com.justblockshapes.resource.DoorHandleTextureGenerator;
 import com.justblockshapes.resource.DynamicCompatPack;
 import com.justblockshapes.resource.InMemoryResourcePack;
 import com.justblockshapes.resource.RuntimeResourceGenerator;
+import com.justblockshapes.resource.VanillaTextureProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackResources;
@@ -76,6 +78,9 @@ public class JustBlockShapesNeoForge {
         @SubscribeEvent
         public static void addPackFinders(AddPackFindersEvent event) {
             if (event.getPackType() == PackType.CLIENT_RESOURCES) {
+                // Vanilla textures are not on the classpath here, so door handle colors
+                // must be read from the client's vanilla pack
+                DoorHandleTextureGenerator.setTextureProvider(new VanillaTextureProvider());
                 ResourcePackHelper.register(event, JustBlockShapes.MOD_ID + "_compat",
                     "JustBlockShapes Compat", PackType.CLIENT_RESOURCES, true);
             }
