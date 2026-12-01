@@ -65,10 +65,6 @@ public class RuntimeResourceGenerator {
     }
 
     /**
-     * Resolves the base texture for vanilla blocks.
-     * Some vanilla blocks use a different texture than their block ID would suggest.
-     */
-    /**
      * Generates a door handle PNG tinted from the base texture, falling back to the
      * mod's fixed handle PNG so the atlas never gets an unreadable listed entry.
      */
@@ -88,6 +84,10 @@ public class RuntimeResourceGenerator {
         return new byte[0];
     }
 
+    /**
+     * Resolves the base texture for vanilla blocks.
+     * Some vanilla blocks use a different texture than their block ID would suggest.
+     */
     static String getVanillaTexture(String baseBlockId) {
         return switch (baseBlockId) {
             case "quartz_block" -> "minecraft:block/quartz_block_side";
