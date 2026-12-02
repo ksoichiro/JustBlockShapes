@@ -7,9 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-02
+
 ### Added
 
 - Minecraft 26.3 support (Fabric, NeoForge, Forge)
+
+### Fixed
+
+- Door handles rendering as black dots on Minecraft 26.1–26.2
+- Door handle colors not generated from the block texture on NeoForge and Forge 26.1–26.2
+- Forge 26.1.1 and 26.1.2 JARs failing to load because they required Minecraft 26.1
 
 ## [0.4.0] - 2026-06-20
 
