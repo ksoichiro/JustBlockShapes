@@ -464,6 +464,10 @@ public class RuntimeResourceGenerator {
 
     // ---- Loot table generation ----
 
+    // 26.3 changed the loot table format ("conditions"/"functions" became "condition"/"modifier",
+    // block_state_property became match_block). The codec silently ignores the old keys, so the
+    // old format loads without errors but drops every condition and function.
+
     private static void generateLootTable(InMemoryResourcePack pack, String blockId, VariantType variant) {
         String json = switch (variant) {
             case SLAB -> slabLootTable(blockId);
@@ -476,17 +480,17 @@ public class RuntimeResourceGenerator {
 
     private static String simpleLootTable(String blockId) {
         return """
-            {"type":"minecraft:block","pools":[{"bonus_rolls":0.0,"conditions":[{"condition":"minecraft:survives_explosion"}],"entries":[{"type":"minecraft:item","name":"%s:%s"}],"rolls":1.0}]}""".formatted(MOD_ID, blockId);
+            {"type":"minecraft:block","pools":[{"condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":"%s:%s"}],"rolls":1}],"random_sequence":"%s:blocks/%s"}""".formatted(MOD_ID, blockId, MOD_ID, blockId);
     }
 
     private static String slabLootTable(String blockId) {
         return """
-            {"type":"minecraft:block","pools":[{"bonus_rolls":0.0,"entries":[{"type":"minecraft:item","functions":[{"add":false,"conditions":[{"block":"%s:%s","condition":"minecraft:block_state_property","properties":{"type":"double"}}],"count":2.0,"function":"minecraft:set_count"},{"function":"minecraft:explosion_decay"}],"name":"%s:%s"}],"rolls":1.0}]}""".formatted(MOD_ID, blockId, MOD_ID, blockId);
+            {"type":"minecraft:block","pools":[{"entries":[{"type":"minecraft:item","modifier":[{"type":"minecraft:set_count","condition":{"type":"minecraft:match_block","blocks":"%s:%s","state":{"type":"double"}},"count":2},{"type":"minecraft:explosion_decay"}],"name":"%s:%s"}],"rolls":1}],"random_sequence":"%s:blocks/%s"}""".formatted(MOD_ID, blockId, MOD_ID, blockId, MOD_ID, blockId);
     }
 
     private static String doorLootTable(String blockId) {
         return """
-            {"type":"minecraft:block","pools":[{"bonus_rolls":0.0,"conditions":[{"condition":"minecraft:survives_explosion"}],"entries":[{"type":"minecraft:item","conditions":[{"block":"%s:%s","condition":"minecraft:block_state_property","properties":{"half":"lower"}}],"name":"%s:%s"}],"rolls":1.0}]}""".formatted(MOD_ID, blockId, MOD_ID, blockId);
+            {"type":"minecraft:block","pools":[{"condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","condition":{"type":"minecraft:match_block","blocks":"%s:%s","state":{"half":"lower"}},"name":"%s:%s"}],"rolls":1}],"random_sequence":"%s:blocks/%s"}""".formatted(MOD_ID, blockId, MOD_ID, blockId, MOD_ID, blockId);
     }
 
     // ---- Recipe generation ----

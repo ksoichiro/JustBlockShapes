@@ -101,6 +101,7 @@ Supported versions:
 **26.3:**
 - `Pack.ResourcesSupplier` methods `openPrimary`/`openFull` replaced by `openMetadata(PackLocationInfo)` (returns `PackMetadataResources`) and `openResources(PackLocationInfo, Metadata)` (returns `Stream<PackResources>`)
 - `minecraft:recipe_unlocked` advancement trigger condition key renamed `recipe` → `recipes` (old key fails registry loading)
+- Loot table JSON: `conditions`/`functions` → `condition`/`modifier` (each entry keyed by `type`), `block_state_property` → `match_block` (`blocks`, `state`). Old keys are silently ignored (no load error), so compare with the vanilla jar's `data/minecraft/loot_table/blocks/*.json` when generating loot tables
 - ModDevGradle 2.0.148+ required (older versions fail to generate NeoForge 26.3 Minecraft artifacts)
 
 **26.4:**
