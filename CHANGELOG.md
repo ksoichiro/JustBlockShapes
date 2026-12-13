@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Japanese translation (block names follow the vanilla Japanese naming)
+
 ## [0.5.0] - 2026-12-02
 
 ### Added

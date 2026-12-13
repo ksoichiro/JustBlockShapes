@@ -72,7 +72,7 @@ Supported versions:
 
 - Platform-specific code goes in `fabric/base/`, `neoforge/base/`, `forge/{version}/`
 - After changing `ModBlocks.java`, re-run datagen to regenerate resources
-- Update `en_us.json` manually when adding new blocks (lang file is hand-maintained)
+- Update `en_us.json` and `ja_jp.json` manually when adding new blocks (lang files are hand-maintained). Japanese names reuse vanilla wording: take the stem from vanilla's own stairs/slab/wall name of the same block (`quartz_stairs` "クォーツの階段" → "クォーツ"), else the base block name with a trailing "ブロック" dropped, then append the vanilla suffix (の階段, のハーフブロック, の塀, のフェンス, のフェンスゲート, のトラップドア, のドア, の感圧板, のボタン)
 
 ### Version-specific API differences
 
