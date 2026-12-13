@@ -28,6 +28,20 @@ public class DoorHandleTextureGenerator {
     private static final int TEXTURE_SIZE = 16;
 
     /**
+     * Reads textures at runtime when they are not on the classpath
+     * (Forge 1.20.1 runs without vanilla assets on the mod classpath).
+     */
+    public interface TextureProvider {
+        InputStream openTexture(String namespace, String path);
+    }
+
+    private static TextureProvider textureProvider;
+
+    public static void setTextureProvider(TextureProvider provider) {
+        textureProvider = provider;
+    }
+
+    /**
      * Generates a 16x16 door handle PNG from the given vanilla texture.
      *
      * @param texture ResourceLocation-style texture path (e.g. "minecraft:block/stone")
@@ -35,8 +49,7 @@ public class DoorHandleTextureGenerator {
      */
     public static byte[] generate(String texture) {
         try {
-            String classpathPath = toClasspathPath(texture);
-            BufferedImage image = readTexture(classpathPath);
+            BufferedImage image = readTexture(texture);
             if (image == null) {
                 LOGGER.warn("Failed to read vanilla texture for door handle: {}", texture);
                 return null;
@@ -66,7 +79,20 @@ public class DoorHandleTextureGenerator {
         return "/assets/" + namespace + "/textures/" + path + ".png";
     }
 
-    private static BufferedImage readTexture(String classpathPath) {
+    private static BufferedImage readTexture(String texture) {
+        if (textureProvider != null) {
+            int colonIndex = texture.indexOf(':');
+            try (InputStream is = textureProvider.openTexture(
+                    texture.substring(0, colonIndex), texture.substring(colonIndex + 1))) {
+                if (is != null) {
+                    return ImageIO.read(is);
+                }
+            } catch (Exception e) {
+                // Fall through to classpath
+            }
+        }
+
+        String classpathPath = toClasspathPath(texture);
         try (InputStream is = DoorHandleTextureGenerator.class.getResourceAsStream(classpathPath)) {
             if (is == null) return null;
             return ImageIO.read(is);
