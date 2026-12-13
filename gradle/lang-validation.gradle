@@ -27,7 +27,12 @@ tasks.register('validateLangParity') {
         def langDirs = [new File(commonDir, "shared-resources/assets/${modId}/lang")]
         langDirs.addAll((commonDir.listFiles() ?: [])
                 .collect { new File(it, "src/main/resources/assets/${modId}/lang") })
-        langDirs = langDirs.findAll { it.isDirectory() }.sort { it.path }
+        // Skip directories without any JSON file. Git does not track empty
+        // directories, so a leftover empty lang/ in a local checkout is not a
+        // real lang directory and must not fail the release.
+        langDirs = langDirs.findAll { dir ->
+            dir.isDirectory() && dir.listFiles().any { it.name.endsWith('.json') }
+        }.sort { it.path }
         if (langDirs.isEmpty()) {
             throw new GradleException('validateLangParity: no lang directory found under common/')
         }
