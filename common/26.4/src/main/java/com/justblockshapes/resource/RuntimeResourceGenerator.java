@@ -96,6 +96,7 @@ public class RuntimeResourceGenerator {
             case "smooth_quartz" -> "minecraft:block/quartz_block_bottom";
             case "smooth_sandstone" -> "minecraft:block/sandstone_top";
             case "smooth_red_sandstone" -> "minecraft:block/red_sandstone_top";
+            case "calcite_pillar" -> "minecraft:block/calcite_pillar_side";
             default -> "minecraft:block/" + baseBlockId;
         };
     }

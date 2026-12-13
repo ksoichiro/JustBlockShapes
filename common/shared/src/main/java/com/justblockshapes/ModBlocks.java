@@ -142,6 +142,16 @@ public class ModBlocks {
         // --- Natural / mineral blocks ---
         allVariants("dripstone_block");
         allVariants("amethyst_block");
+
+        // --- 26.4 ice / snow / calcite family: added in 26.4, skipped on older versions via tryGetBlock ---
+        // The four brick/polished blocks: vanilla has stairs, slab, wall (packed_ice_brick_, snow_brick_, ...)
+        withoutStairsSlabWall("packed_ice_bricks");
+        withoutStairsSlabWall("snow_bricks");
+        withoutStairsSlabWall("polished_calcite");
+        withoutStairsSlabWall("polished_calcite_bricks");
+        allVariants("calcite_pillar");
+        allVariants("chiseled_packed_ice");
+        allVariants("chiseled_soulshale");
     }
 
     /** All variant types. For blocks with no existing variants in vanilla. */

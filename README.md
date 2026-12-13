@@ -16,7 +16,7 @@ A Minecraft mod that adds missing wall, stairs, slab, fence, fence gate, trapdoo
 Each base block receives the variant types listed below. Variants that already exist in vanilla are not duplicated.
 
 ### Fence + Fence Gate + Trapdoor + Door + Pressure Plate + Button (stairs + slab + wall already exist)
-Cobblestone, Mossy Cobblestone, Stone Bricks, Mossy Stone Bricks, Granite, Diorite, Andesite, Bricks, Sandstone, Red Sandstone, Prismarine, Blackstone, Polished Blackstone Bricks, Cobbled Deepslate, Polished Deepslate, Deepslate Bricks, Deepslate Tiles, Red Nether Bricks, End Stone Bricks, Mud Bricks, Tuff Bricks, Polished Tuff
+Cobblestone, Mossy Cobblestone, Stone Bricks, Mossy Stone Bricks, Granite, Diorite, Andesite, Bricks, Sandstone, Red Sandstone, Prismarine, Blackstone, Polished Blackstone Bricks, Cobbled Deepslate, Polished Deepslate, Deepslate Bricks, Deepslate Tiles, Red Nether Bricks, End Stone Bricks, Mud Bricks, Tuff Bricks, Polished Tuff, Packed Ice Bricks (26.4+), Snow Bricks (26.4+), Polished Calcite (26.4+), Polished Calcite Bricks (26.4+)
 
 ### Fence Gate + Trapdoor + Door + Pressure Plate + Button (stairs + slab + wall + fence already exist)
 Nether Bricks
@@ -34,7 +34,7 @@ Smooth Stone, Cut Sandstone, Cut Red Sandstone
 Stone
 
 ### All variants (stairs + slab + wall + fence + fence gate + trapdoor + door + pressure plate + button)
-Calcite, Cracked Stone Bricks, Smooth Basalt, Cracked Deepslate Bricks, Cracked Deepslate Tiles, Cracked Polished Blackstone Bricks, Cracked Nether Bricks, End Stone, Gilded Blackstone, Tuff, Obsidian, Crying Obsidian, Packed Mud, Dripstone Block, Amethyst Block, Terracotta (plain), 16 Dyed Terracotta, 16 Concrete
+Calcite, Cracked Stone Bricks, Smooth Basalt, Cracked Deepslate Bricks, Cracked Deepslate Tiles, Cracked Polished Blackstone Bricks, Cracked Nether Bricks, End Stone, Gilded Blackstone, Tuff, Obsidian, Crying Obsidian, Packed Mud, Dripstone Block, Amethyst Block, Calcite Pillar (26.4+), Chiseled Packed Ice (26.4+), Chiseled Soulshale (26.4+), Terracotta (plain), 16 Dyed Terracotta, 16 Concrete
 
 ## Installation
 

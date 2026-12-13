@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Minecraft 26.4 support (Fabric, NeoForge, Forge)
 - Japanese translation (block names follow the vanilla Japanese naming)
+- Variants for blocks added in Minecraft 26.4: Packed Ice Bricks, Snow Bricks, Polished Calcite and Polished Calcite Bricks (fence, fence gate, trapdoor, door, pressure plate, button), and Calcite Pillar, Chiseled Packed Ice and Chiseled Soulshale (all variants)
 
 ### Changed
 

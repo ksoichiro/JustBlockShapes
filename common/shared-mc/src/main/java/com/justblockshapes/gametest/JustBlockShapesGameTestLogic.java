@@ -28,6 +28,10 @@ public class JustBlockShapesGameTestLogic {
         var registered = ModBlocks.getRegisteredBlocks();
         int expectedCount = 0;
         for (BlockEntry entry : ModBlocks.getBlockEntries()) {
+            // Base blocks missing from this MC version are skipped at registration
+            if (ModBlocks.isSkipped(entry.baseBlockId())) {
+                continue;
+            }
             expectedCount += entry.variants().size();
         }
         if (registered.size() != expectedCount) {
@@ -39,6 +43,9 @@ public class JustBlockShapesGameTestLogic {
     public static void registeredBlocksHaveCorrectTypes(GameTestHelper helper) {
         var registered = ModBlocks.getRegisteredBlocks();
         for (BlockEntry entry : ModBlocks.getBlockEntries()) {
+            if (ModBlocks.isSkipped(entry.baseBlockId())) {
+                continue;
+            }
             for (VariantType variant : entry.variants()) {
                 String id = ModBlocks.variantBlockId(entry.baseBlockId(), variant);
                 Block block = registered.get(id);
