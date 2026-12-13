@@ -66,49 +66,86 @@ public class Compat {
         return new Item.Properties().setId(key).useBlockDescriptionPrefix();
     }
 
-    public static Block createTrapDoor(BlockBehaviour.Properties props) {
+    /**
+     * The block's sound ({@code SoundType} before 26.4, the {@code BlockSoundSet} key on 26.4),
+     * for version-independent comparisons in GameTests.
+     */
+    public static Object soundOf(Block block) {
+        return block.defaultBlockState().getSoundType();
+    }
+
+    /**
+     * Door, trapdoor, button and pressure plate constructors replace the sound copied from the
+     * base block with the set type's sound. Give them a set type that carries the base block's
+     * sound so placing, breaking and stepping sound like the base block. The open, close and click
+     * sounds and the behaviour flags come from {@link BlockSetType#STONE}, vanilla's set type for
+     * stone material (iron door sounds, stone click sounds). Its flags behave like the OAK ones
+     * doors used before (open by hand and by wind charge).
+     */
+    private static BlockSetType blockSetTypeFor(Block baseBlock) {
+        BlockSetType stone = BlockSetType.STONE;
+        return new BlockSetType(stone.name(), stone.canOpenByHand(), stone.canOpenByWindCharge(),
+            stone.canButtonBeActivatedByArrows(), stone.pressurePlateSensitivity(),
+            baseBlock.defaultBlockState().getSoundType(),
+            stone.doorClose(), stone.doorOpen(), stone.trapdoorClose(), stone.trapdoorOpen(),
+            stone.pressurePlateClickOff(), stone.pressurePlateClickOn(),
+            stone.buttonClickOff(), stone.buttonClickOn());
+    }
+
+    /**
+     * Fence gate counterpart of {@link #blockSetTypeFor(Block)}. Vanilla has no stone fence gate,
+     * so it opens and closes with the stone set type's iron trapdoor sounds.
+     */
+    private static WoodType woodTypeFor(Block baseBlock) {
+        BlockSetType setType = blockSetTypeFor(baseBlock);
+        WoodType oak = WoodType.OAK;
+        return new WoodType(oak.name(), setType, setType.soundType(), oak.hangingSignSoundType(),
+            setType.trapdoorClose(), setType.trapdoorOpen());
+    }
+
+    public static Block createTrapDoor(Block baseBlock, BlockBehaviour.Properties props) {
         try {
             Constructor<net.minecraft.world.level.block.TrapDoorBlock> ctor =
                 net.minecraft.world.level.block.TrapDoorBlock.class.getDeclaredConstructor(
                     BlockSetType.class, BlockBehaviour.Properties.class);
             ctor.setAccessible(true);
-            return ctor.newInstance(BlockSetType.OAK, props);
+            return ctor.newInstance(blockSetTypeFor(baseBlock), props);
         } catch (ReflectiveOperationException e) {
             throw new RuntimeException("Failed to create TrapDoorBlock", e);
         }
     }
 
-    public static Block createDoor(BlockBehaviour.Properties props) {
+    public static Block createDoor(Block baseBlock, BlockBehaviour.Properties props) {
         try {
             Constructor<net.minecraft.world.level.block.DoorBlock> ctor =
                 net.minecraft.world.level.block.DoorBlock.class.getDeclaredConstructor(
                     BlockSetType.class, BlockBehaviour.Properties.class);
             ctor.setAccessible(true);
-            return ctor.newInstance(BlockSetType.OAK, props);
+            return ctor.newInstance(blockSetTypeFor(baseBlock), props);
         } catch (ReflectiveOperationException e) {
             throw new RuntimeException("Failed to create DoorBlock", e);
         }
     }
 
-    public static Block createPressurePlate(BlockBehaviour.Properties props) {
+    public static Block createPressurePlate(Block baseBlock, BlockBehaviour.Properties props) {
         try {
             Constructor<net.minecraft.world.level.block.PressurePlateBlock> ctor =
                 net.minecraft.world.level.block.PressurePlateBlock.class.getDeclaredConstructor(
                     BlockSetType.class, BlockBehaviour.Properties.class);
             ctor.setAccessible(true);
-            return ctor.newInstance(BlockSetType.STONE, props);
+            return ctor.newInstance(blockSetTypeFor(baseBlock), props);
         } catch (ReflectiveOperationException e) {
             throw new RuntimeException("Failed to create PressurePlateBlock", e);
         }
     }
 
-    public static Block createButton(int ticksToStayPressed, BlockBehaviour.Properties props) {
+    public static Block createButton(Block baseBlock, int ticksToStayPressed, BlockBehaviour.Properties props) {
         try {
             Constructor<net.minecraft.world.level.block.ButtonBlock> ctor =
                 net.minecraft.world.level.block.ButtonBlock.class.getDeclaredConstructor(
                     BlockSetType.class, int.class, BlockBehaviour.Properties.class);
             ctor.setAccessible(true);
-            return ctor.newInstance(BlockSetType.STONE, ticksToStayPressed, props);
+            return ctor.newInstance(blockSetTypeFor(baseBlock), ticksToStayPressed, props);
         } catch (ReflectiveOperationException e) {
             throw new RuntimeException("Failed to create ButtonBlock", e);
         }
@@ -130,9 +167,9 @@ public class Compat {
         return new net.minecraft.world.level.block.FenceBlock(props);
     }
 
-    public static Block createFenceGate(BlockBehaviour.Properties props) {
+    public static Block createFenceGate(Block baseBlock, BlockBehaviour.Properties props) {
         return new net.minecraft.world.level.block.FenceGateBlock(
-            net.minecraft.world.level.block.state.properties.WoodType.OAK, props);
+            woodTypeFor(baseBlock), props);
     }
 
     public static InMemoryResourcePack createInMemoryResourcePack(PackLocationInfo locationInfo) {

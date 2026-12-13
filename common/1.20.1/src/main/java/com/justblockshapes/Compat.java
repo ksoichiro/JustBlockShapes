@@ -7,6 +7,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.state.properties.WoodType;
 
 public class Compat {
     public static ResourceLocation resourceLocation(String namespace, String path) {
@@ -39,25 +41,61 @@ public class Compat {
         return new Item.Properties();
     }
 
-    public static Block createTrapDoor(BlockBehaviour.Properties props) {
+    /**
+     * The block's sound ({@code SoundType} before 26.4, the {@code BlockSoundSet} key on 26.4),
+     * for version-independent comparisons in GameTests.
+     */
+    public static Object soundOf(Block block) {
+        return block.defaultBlockState().getSoundType();
+    }
+
+    /**
+     * Door, trapdoor, button and pressure plate constructors replace the sound copied from the
+     * base block with the set type's sound. Give them a set type that carries the base block's
+     * sound so placing, breaking and stepping sound like the base block. The open, close and click
+     * sounds and the behaviour flags come from {@link BlockSetType#STONE}, vanilla's set type for
+     * stone material (iron door sounds, stone click sounds). Its flags behave like the OAK ones
+     * doors used before (open by hand).
+     */
+    private static BlockSetType blockSetTypeFor(Block baseBlock) {
+        BlockSetType stone = BlockSetType.STONE;
+        return new BlockSetType(stone.name(), stone.canOpenByHand(),
+            baseBlock.defaultBlockState().getSoundType(),
+            stone.doorClose(), stone.doorOpen(), stone.trapdoorClose(), stone.trapdoorOpen(),
+            stone.pressurePlateClickOff(), stone.pressurePlateClickOn(),
+            stone.buttonClickOff(), stone.buttonClickOn());
+    }
+
+    /**
+     * Fence gate counterpart of {@link #blockSetTypeFor(Block)}. Vanilla has no stone fence gate,
+     * so it opens and closes with the stone set type's iron trapdoor sounds.
+     */
+    private static WoodType woodTypeFor(Block baseBlock) {
+        BlockSetType setType = blockSetTypeFor(baseBlock);
+        WoodType oak = WoodType.OAK;
+        return new WoodType(oak.name(), setType, setType.soundType(), oak.hangingSignSoundType(),
+            setType.trapdoorClose(), setType.trapdoorOpen());
+    }
+
+    public static Block createTrapDoor(Block baseBlock, BlockBehaviour.Properties props) {
         return new net.minecraft.world.level.block.TrapDoorBlock(props,
-            net.minecraft.world.level.block.state.properties.BlockSetType.OAK);
+            blockSetTypeFor(baseBlock));
     }
 
-    public static Block createDoor(BlockBehaviour.Properties props) {
+    public static Block createDoor(Block baseBlock, BlockBehaviour.Properties props) {
         return new net.minecraft.world.level.block.DoorBlock(props,
-            net.minecraft.world.level.block.state.properties.BlockSetType.OAK);
+            blockSetTypeFor(baseBlock));
     }
 
-    public static Block createPressurePlate(BlockBehaviour.Properties props) {
+    public static Block createPressurePlate(Block baseBlock, BlockBehaviour.Properties props) {
         return new net.minecraft.world.level.block.PressurePlateBlock(
             net.minecraft.world.level.block.PressurePlateBlock.Sensitivity.MOBS, props,
-            net.minecraft.world.level.block.state.properties.BlockSetType.STONE) {};
+            blockSetTypeFor(baseBlock)) {};
     }
 
-    public static Block createButton(int ticksToStayPressed, BlockBehaviour.Properties props) {
+    public static Block createButton(Block baseBlock, int ticksToStayPressed, BlockBehaviour.Properties props) {
         return new net.minecraft.world.level.block.ButtonBlock(props,
-            net.minecraft.world.level.block.state.properties.BlockSetType.STONE,
+            blockSetTypeFor(baseBlock),
             ticksToStayPressed, false) {};
     }
 
@@ -65,9 +103,9 @@ public class Compat {
         return new net.minecraft.world.level.block.FenceBlock(props);
     }
 
-    public static Block createFenceGate(BlockBehaviour.Properties props) {
+    public static Block createFenceGate(Block baseBlock, BlockBehaviour.Properties props) {
         return new net.minecraft.world.level.block.FenceGateBlock(props,
-            net.minecraft.world.level.block.state.properties.WoodType.OAK);
+            woodTypeFor(baseBlock));
     }
 
     public static Block createStairs(BlockState baseBlockState, BlockBehaviour.Properties props) {

@@ -44,6 +44,7 @@ public class JustBlockShapesGameTestNeoForge {
         registerTest("registered_blocks_have_correct_types", JustBlockShapesGameTestLogic::registeredBlocksHaveCorrectTypes, 100);
         registerTest("variant_block_id_format", JustBlockShapesGameTestLogic::variantBlockIdFormat, 100);
         registerTest("blocks_can_be_placed", JustBlockShapesGameTestLogic::blocksCanBePlaced, 100);
+        registerTest("variant_sounds_match_base_block", JustBlockShapesGameTestLogic::variantSoundsMatchBaseBlock, 100);
     }
 
     private static void registerTest(String name, Consumer<GameTestHelper> test, int timeoutTicks) {

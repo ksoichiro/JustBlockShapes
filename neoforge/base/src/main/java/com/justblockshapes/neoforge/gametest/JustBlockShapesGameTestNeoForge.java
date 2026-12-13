@@ -31,7 +31,8 @@ public class JustBlockShapesGameTestNeoForge {
             createTest("allBlocksAreRegistered", JustBlockShapesGameTestLogic::allBlocksAreRegistered),
             createTest("registeredBlocksHaveCorrectTypes", JustBlockShapesGameTestLogic::registeredBlocksHaveCorrectTypes),
             createTest("variantBlockIdFormat", JustBlockShapesGameTestLogic::variantBlockIdFormat),
-            createTest("blocksCanBePlaced", JustBlockShapesGameTestLogic::blocksCanBePlaced)
+            createTest("blocksCanBePlaced", JustBlockShapesGameTestLogic::blocksCanBePlaced),
+            createTest("variantSoundsMatchBaseBlock", JustBlockShapesGameTestLogic::variantSoundsMatchBaseBlock)
         );
     }
 

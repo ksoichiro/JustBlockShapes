@@ -27,6 +27,11 @@ public class JustBlockShapesGameTest implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
+    public void variantSoundsMatchBaseBlock(GameTestHelper helper) {
+        JustBlockShapesGameTestLogic.variantSoundsMatchBaseBlock(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
     public void vanillaProvidedVariantsHaveNoRecipes(GameTestHelper helper) {
         JustBlockShapesGameTestLogic.vanillaProvidedVariantsHaveNoRecipes(helper);
     }

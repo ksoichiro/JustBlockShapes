@@ -218,11 +218,11 @@ public class ModBlocks {
             case SLAB -> new SlabBlock(props);
             case WALL -> new WallBlock(props);
             case FENCE -> Compat.createFence(props);
-            case FENCE_GATE -> Compat.createFenceGate(props);
-            case TRAPDOOR -> Compat.createTrapDoor(props);
-            case DOOR -> Compat.createDoor(props);
-            case PRESSURE_PLATE -> Compat.createPressurePlate(props);
-            case BUTTON -> Compat.createButton(20, props);
+            case FENCE_GATE -> Compat.createFenceGate(baseBlock, props);
+            case TRAPDOOR -> Compat.createTrapDoor(baseBlock, props);
+            case DOOR -> Compat.createDoor(baseBlock, props);
+            case PRESSURE_PLATE -> Compat.createPressurePlate(baseBlock, props);
+            case BUTTON -> Compat.createButton(baseBlock, 20, props);
         };
     }
 

@@ -51,6 +51,11 @@ public class JustBlockShapesGameTest {
     }
 
     @GameTest
+    public void variantSoundsMatchBaseBlock(GameTestHelper helper) {
+        JustBlockShapesGameTestLogic.variantSoundsMatchBaseBlock(helper);
+    }
+
+    @GameTest
     public void vanillaProvidedVariantsHaveNoRecipes(GameTestHelper helper) {
         JustBlockShapesGameTestLogic.vanillaProvidedVariantsHaveNoRecipes(helper);
     }
