@@ -21,7 +21,7 @@ Supported versions:
 - 1.21.1, 1.21.3–1.21.11: Fabric, NeoForge, Forge
 - 1.20.1: Fabric, Forge
 - 26.1: NeoForge (Fabric/Forge blocked by upstream issues)
-- 26.1.1, 26.1.2, 26.2, 26.3: Fabric, NeoForge, Forge
+- 26.1.1, 26.1.2, 26.2, 26.3, 26.4: Fabric, NeoForge, Forge
 
 ## Build Commands
 
@@ -102,6 +102,11 @@ Supported versions:
 - `Pack.ResourcesSupplier` methods `openPrimary`/`openFull` replaced by `openMetadata(PackLocationInfo)` (returns `PackMetadataResources`) and `openResources(PackLocationInfo, Metadata)` (returns `Stream<PackResources>`)
 - `minecraft:recipe_unlocked` advancement trigger condition key renamed `recipe` → `recipes` (old key fails registry loading)
 - ModDevGradle 2.0.148+ required (older versions fail to generate NeoForge 26.3 Minecraft artifacts)
+
+**26.4:**
+- `BlockSetType.OAK` removed. Vanilla wood blocks share `BlockSetType.DEFAULT_WOOD`
+- Vanilla added `calcite_stairs`/`calcite_slab`/`calcite_wall`, which this mod also provides (tuff ones have overlapped since 1.21). 26.4 code keeps the mod blocks registered (existing worlds) but skips their recipes and creative tab entries when `Compat.isVanillaBlock(id)` is true
+- Fabric Loom 1.16.3 fails on 26.4's `-mojang` suffixed LWJGL version (`NumberFormatException: "3-mojang"` in `LWJGL3UpgradeLibraryProcessor`). Loom 1.17+ needs Gradle on a Java 25 JVM (1.19+ also needs Gradle 9.8+), so `fabric/26.4/build.gradle` replaces that processor with a no-op instead
 
 **1.21.1 vs 1.20.1:**
 - ResourceLocation: 1.21 uses `fromNamespaceAndPath()`, 1.20.1 uses constructor

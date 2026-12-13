@@ -9,7 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Minecraft 26.4 support (Fabric, NeoForge, Forge)
 - Japanese translation (block names follow the vanilla Japanese naming)
+
+### Changed
+
+- On Minecraft 26.4, the calcite and tuff stairs, slabs and walls from this mod no longer have recipes or creative tab entries, because vanilla provides them. Blocks already placed in existing worlds are kept
 
 ## [0.5.0] - 2026-12-02
 
