@@ -21,9 +21,6 @@
     "client": [
       "com.justblockshapes.fabric.JustBlockShapesFabricClient"
     ],
-    "fabric-datagen": [
-      "com.justblockshapes.datagen.JustBlockShapesDataGenerator"
-    ],
     "fabric-gametest": [
       "com.justblockshapes.gametest.JustBlockShapesGameTest"
     ]

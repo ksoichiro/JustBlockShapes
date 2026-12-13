@@ -119,9 +119,9 @@ A block tag `justblockshapes:wall_materials` determines which blocks are eligibl
 
 Only blocks in this tag are processed for missing shape addition.
 
-### Data generation
+### Runtime resource generation
 
-Block states, models, loot tables, and recipes are generated using Minecraft's Data Generator rather than hand-written JSON.
+Block states, models, loot tables, and recipes are generated in memory at startup from the block definition list rather than hand-written or pre-generated JSON.
 
 ### Creative tab
 

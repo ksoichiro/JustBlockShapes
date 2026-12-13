@@ -13,7 +13,6 @@ sourceSets {
             srcDir '../shared/src/main/java'
         }
         resources {
-            srcDir '../1.21.3/src/main/generated'
             srcDir '../shared-resources'
         }
     }

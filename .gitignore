@@ -30,9 +30,6 @@ hs_err_pid*
 # Architectury
 .architectury-transformer/
 
-# Datagen cache
-common/*/src/main/generated/.cache/
-
 # Local build artifacts
 .local/
 
