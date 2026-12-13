@@ -36,6 +36,7 @@ Plain **terracotta** is also included.
 - Block properties (hardness, blast resistance, sounds) match the base block exactly
 - Standard vanilla recipe patterns (stonecutter support included)
 - Blocks appear in vanilla creative tabs alongside their base blocks
+- Translated into English and Japanese
 
 ---
 
@@ -48,10 +49,12 @@ Plain **terracotta** is also included.
 | Polished Granite/Diorite/Andesite, Dark Prismarine, Prismarine Bricks, Purpur, Smooth Sandstone, Smooth Red Sandstone, Quartz, Smooth Quartz | Wall, Fence, Fence Gate, Trapdoor, Door, Pressure Plate, Button |
 | Smooth Stone, Cut Sandstone, Cut Red Sandstone | Stairs, Wall, Fence, Fence Gate, Trapdoor, Door, Pressure Plate, Button |
 | Stone | Wall, Fence, Fence Gate, Trapdoor, Door |
-| Calcite, Cracked Stone Bricks, Smooth Basalt, Cracked Deepslate Bricks/Tiles, Cracked Polished Blackstone Bricks, Cracked Nether Bricks, End Stone, Gilded Blackstone, Tuff, Obsidian, Crying Obsidian, Packed Mud, Dripstone Block, Amethyst Block, Calcite Pillar (26.4+), Chiseled Packed Ice (26.4+), Chiseled Soulshale (26.4+), Terracotta | All variants |
+| Calcite\*, Cracked Stone Bricks, Smooth Basalt, Cracked Deepslate Bricks/Tiles, Cracked Polished Blackstone Bricks, Cracked Nether Bricks, End Stone, Gilded Blackstone, Tuff\*, Obsidian, Crying Obsidian, Packed Mud, Dripstone Block, Amethyst Block, Calcite Pillar (26.4+), Chiseled Packed Ice (26.4+), Chiseled Soulshale (26.4+), Terracotta | All variants |
 | 16 Dyed Terracotta, 16 Concrete | All variants |
 
 Only shapes that are **missing in vanilla** are added — no duplicates.
+
+\* Calcite stairs, slabs and walls are provided by vanilla in 26.4+, and Tuff stairs, slabs and walls in 1.21+. On those versions this mod does not add them.
 
 ---
 

@@ -34,7 +34,11 @@ Smooth Stone, Cut Sandstone, Cut Red Sandstone
 Stone
 
 ### All variants (stairs + slab + wall + fence + fence gate + trapdoor + door + pressure plate + button)
-Calcite, Cracked Stone Bricks, Smooth Basalt, Cracked Deepslate Bricks, Cracked Deepslate Tiles, Cracked Polished Blackstone Bricks, Cracked Nether Bricks, End Stone, Gilded Blackstone, Tuff, Obsidian, Crying Obsidian, Packed Mud, Dripstone Block, Amethyst Block, Calcite Pillar (26.4+), Chiseled Packed Ice (26.4+), Chiseled Soulshale (26.4+), Terracotta (plain), 16 Dyed Terracotta, 16 Concrete
+Calcite (stairs, slab and wall are vanilla in 26.4+ and not added there), Cracked Stone Bricks, Smooth Basalt, Cracked Deepslate Bricks, Cracked Deepslate Tiles, Cracked Polished Blackstone Bricks, Cracked Nether Bricks, End Stone, Gilded Blackstone, Tuff (stairs, slab and wall are vanilla in 1.21+ and not added there), Obsidian, Crying Obsidian, Packed Mud, Dripstone Block, Amethyst Block, Calcite Pillar (26.4+), Chiseled Packed Ice (26.4+), Chiseled Soulshale (26.4+), Terracotta (plain), 16 Dyed Terracotta, 16 Concrete
+
+## Languages
+
+English, Japanese
 
 ## Installation
 
