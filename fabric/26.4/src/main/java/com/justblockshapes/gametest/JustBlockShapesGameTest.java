@@ -7,11 +7,14 @@ import com.justblockshapes.resource.InMemoryResourcePack;
 import com.justblockshapes.resource.RuntimeResourceGenerator;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.PackSource;
+import net.minecraft.world.item.crafting.RecipeManager;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -73,6 +76,31 @@ public class JustBlockShapesGameTest {
             .count();
         if (doorCount == 0 || handles.size() != doorCount) {
             throw new RuntimeException("Expected " + doorCount + " door handle textures but found " + handles.size());
+        }
+        helper.succeed();
+    }
+
+    // Variants vanilla also provides (calcite stairs/slab/wall since 26.4) stay registered for
+    // old worlds but must not get recipes that compete with the vanilla ones.
+    @GameTest
+    public void vanillaProvidedVariantsHaveNoRecipes(GameTestHelper helper) {
+        RecipeManager recipes = helper.getLevel().getServer().getRecipeManager();
+        List<String> duplicates = new ArrayList<>();
+        for (String id : ModBlocks.getRegisteredBlocks().keySet()) {
+            boolean vanilla = Compat.isVanillaBlock(id);
+            if (vanilla) {
+                duplicates.add(id);
+            }
+            for (String recipeId : List.of(id, id + "_stonecutting")) {
+                boolean present = recipes.byKey(ResourceKey.create(Registries.RECIPE,
+                    Identifier.fromNamespaceAndPath(JustBlockShapes.MOD_ID, recipeId))).isPresent();
+                if (present == vanilla) {
+                    throw new RuntimeException("Recipe " + recipeId + (vanilla ? " should not exist" : " is missing"));
+                }
+            }
+        }
+        if (!duplicates.contains("calcite_stairs")) {
+            throw new RuntimeException("calcite_stairs should be detected as vanilla-provided, got " + duplicates);
         }
         helper.succeed();
     }

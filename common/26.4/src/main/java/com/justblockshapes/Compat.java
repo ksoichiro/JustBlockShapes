@@ -44,6 +44,17 @@ public class Compat {
         }
     }
 
+    /**
+     * Whether vanilla itself registers a block with this ID. Vanilla can add a variant this mod
+     * already provides (26.4 added calcite_stairs, calcite_slab and calcite_wall, and the tuff
+     * ones exist since 1.21 while the mod adds them for 1.20.1). The mod's block stays registered
+     * so worlds from older versions keep it, but it is left out of recipes and the creative tab
+     * so players get the vanilla one.
+     */
+    public static boolean isVanillaBlock(String blockId) {
+        return tryGetBlock(resourceLocation("minecraft", blockId)) != null;
+    }
+
     public static BlockBehaviour.Properties withBlockId(BlockBehaviour.Properties props, String namespace, String blockId) {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK,
             Identifier.fromNamespaceAndPath(namespace, blockId));
