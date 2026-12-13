@@ -22,9 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Doors, trapdoors, fence gates, buttons and pressure plates now use the base block's sound when placed, broken or walked on, instead of the oak or stone sound
-
-### Fixed
-
+- On Forge for Minecraft 1.20.1, door handles now take the base block's color instead of showing as black
 - On Minecraft 26.3 and later, block drops ignored the loot table conditions and modifiers (present since 0.5.0). Doors dropped even when broken in Creative mode, broken double slabs dropped only one slab, and blocks always dropped when destroyed by explosions
 
 ## [0.5.0] - 2026-12-02
