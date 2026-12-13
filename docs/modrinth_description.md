@@ -43,12 +43,12 @@ Plain **terracotta** is also included.
 
 | Base Block | Added Variants |
 |---|---|
-| Cobblestone, Mossy Cobblestone, Stone Bricks, Mossy Stone Bricks, Granite, Diorite, Andesite, Bricks, Sandstone, Red Sandstone, Prismarine, Blackstone, Polished Blackstone Bricks, Cobbled Deepslate, Polished Deepslate, Deepslate Bricks, Deepslate Tiles, Red Nether Bricks, End Stone Bricks, Mud Bricks, Tuff Bricks, Polished Tuff | Fence, Fence Gate, Trapdoor, Door, Pressure Plate, Button |
+| Cobblestone, Mossy Cobblestone, Stone Bricks, Mossy Stone Bricks, Granite, Diorite, Andesite, Bricks, Sandstone, Red Sandstone, Prismarine, Blackstone, Polished Blackstone Bricks, Cobbled Deepslate, Polished Deepslate, Deepslate Bricks, Deepslate Tiles, Red Nether Bricks, End Stone Bricks, Mud Bricks, Tuff Bricks, Polished Tuff, Packed Ice Bricks (26.4+), Snow Bricks (26.4+), Polished Calcite (26.4+), Polished Calcite Bricks (26.4+) | Fence, Fence Gate, Trapdoor, Door, Pressure Plate, Button |
 | Nether Bricks | Fence Gate, Trapdoor, Door, Pressure Plate, Button |
 | Polished Granite/Diorite/Andesite, Dark Prismarine, Prismarine Bricks, Purpur, Smooth Sandstone, Smooth Red Sandstone, Quartz, Smooth Quartz | Wall, Fence, Fence Gate, Trapdoor, Door, Pressure Plate, Button |
 | Smooth Stone, Cut Sandstone, Cut Red Sandstone | Stairs, Wall, Fence, Fence Gate, Trapdoor, Door, Pressure Plate, Button |
 | Stone | Wall, Fence, Fence Gate, Trapdoor, Door |
-| Calcite, Cracked Stone Bricks, Smooth Basalt, Cracked Deepslate Bricks/Tiles, Cracked Polished Blackstone Bricks, Cracked Nether Bricks, End Stone, Gilded Blackstone, Tuff, Obsidian, Crying Obsidian, Packed Mud, Dripstone Block, Amethyst Block, Terracotta | All variants |
+| Calcite, Cracked Stone Bricks, Smooth Basalt, Cracked Deepslate Bricks/Tiles, Cracked Polished Blackstone Bricks, Cracked Nether Bricks, End Stone, Gilded Blackstone, Tuff, Obsidian, Crying Obsidian, Packed Mud, Dripstone Block, Amethyst Block, Calcite Pillar (26.4+), Chiseled Packed Ice (26.4+), Chiseled Soulshale (26.4+), Terracotta | All variants |
 | 16 Dyed Terracotta, 16 Concrete | All variants |
 
 Only shapes that are **missing in vanilla** are added — no duplicates.
