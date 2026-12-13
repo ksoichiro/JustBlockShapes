@@ -58,9 +58,6 @@ git submodule update --init
 # Build
 ./gradlew build
 
-# Run datagen (regenerate resources)
-./gradlew fabric:runDatagen -Ptarget_mc_version=1.21.1
-
 # Run client for testing
 ./gradlew fabric:runClient -Ptarget_mc_version=1.21.1
 ./gradlew neoforge:runClient -Ptarget_mc_version=1.21.1

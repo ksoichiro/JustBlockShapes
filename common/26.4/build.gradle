@@ -20,9 +20,6 @@ sourceSets.main {
     java {
         srcDir rootProject.file('common/shared/src/main/java')
     }
-    resources {
-        srcDir '../1.21.3/src/main/generated'
-    }
 }
 
 // Add shared-resources but exclude 26.1-specific files

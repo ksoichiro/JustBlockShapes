@@ -40,7 +40,6 @@ sourceSets.main {
     }
     resources {
         srcDir rootProject.file("common/${minecraft_version}/src/main/resources")
-        srcDir rootProject.file("common/${minecraft_version}/src/main/generated")
         srcDir rootProject.file('common/shared-resources')
     }
 }

@@ -7,14 +7,13 @@ A Minecraft mod that adds missing wall, stairs, and slab variants for vanilla bu
 ## Project Structure
 
 - `common/shared/` - Version-agnostic shared code (block definitions, mod ID)
-- `common/{version}/` - Version-specific common code and generated resources
-- `common/{version}/src/main/generated/` - Datagen output (block states, models, recipes, tags, loot tables)
+- `common/{version}/` - Version-specific common code and resources
+- `common/shared-mc/` - Code shared by 1.21.1–1.21.10, including the runtime resource generator (1.21.11 and 26.x only take its gametest package)
 - `fabric/{version}/` - Fabric platform implementation
 - `neoforge/{version}/` - NeoForge platform implementation (1.21+)
 - `forge/{version}/` - Forge platform implementation (1.20.1, 1.21.1–1.21.11)
 - `fabric/base/`, `neoforge/base/` - Base platform code (included as srcDirs)
 - `forge/base/` - Base Forge code for 1.20.1 (1.21.x+ has version-specific code in `forge/{version}/`)
-- `fabric/{version}/src/main/java/.../datagen/` - Data generation providers (Fabric only)
 - `props/` - Version-specific properties files
 
 Supported versions:
@@ -31,9 +30,6 @@ Supported versions:
 
 # Build for specific version
 ./gradlew build -Ptarget_mc_version=1.21.1
-
-# Run datagen (generates resources; available for 1.21.1 and 1.21.3)
-./gradlew fabric:runDatagen -Ptarget_mc_version=1.21.1
 
 # Run client for testing
 ./gradlew fabric:runClient -Ptarget_mc_version=1.21.1
@@ -66,15 +62,15 @@ Supported versions:
 ## Architecture
 
 - **No Architectury API runtime dependency**: Common module holds block definitions (data only). Each platform registers using native APIs.
-- **Data-driven**: Adding/removing blocks means editing `ModBlocks.java`. All datagen providers consume this list.
+- **Data-driven**: Adding/removing blocks means editing `ModBlocks.java`. The runtime resource generator consumes this list.
 - **`Properties.ofFullCopy()`**: Copies all properties from vanilla base block automatically.
 - **StairBlock access widener**: `StairBlock` constructor is protected; access widener in `justblockshapes.accesswidener` makes it accessible.
-- **Generated resources in common**: Datagen outputs to `common/{version}/src/main/generated/` so both platforms share the same generated resources. Versions 1.21.4+ share generated resources from 1.21.3 (identical JSON format within 1.21.x).
+- **Runtime resource generation**: Block states, models, recipes, tags, loot tables and advancements are not stored as JSON files. `RuntimeResourceGenerator` builds them in memory at startup from the `ModBlocks` list and serves them as built-in packs. Fabric (all versions) and NeoForge 1.21.x inject the packs via `PackRepositoryMixin`, Forge (all versions) and NeoForge 26.x via `AddPackFindersEvent`. The generator lives in `common/shared-mc/`, with version-specific copies in `common/1.20.1/`, `common/1.21.11/` and `common/26.x/`.
 
 ## Development Notes
 
 - Platform-specific code goes in `fabric/base/`, `neoforge/base/`, `forge/{version}/`
-- After changing `ModBlocks.java`, re-run datagen to regenerate resources
+- After changing `ModBlocks.java`, no resource regeneration is needed (resources are built at runtime). If the change needs version-specific JSON output, update every `RuntimeResourceGenerator` copy
 - Update `en_us.json` and `ja_jp.json` manually when adding new blocks (lang files are hand-maintained). Japanese names reuse vanilla wording: take the stem from vanilla's own stairs/slab/wall name of the same block (`quartz_stairs` "クォーツの階段" → "クォーツ"), else the base block name with a trailing "ブロック" dropped, then append the vanilla suffix (の階段, のハーフブロック, の塀, のフェンス, のフェンスゲート, のトラップドア, のドア, の感圧板, のボタン)
 - Run `./gradlew validateLangParity` after editing lang files. It fails on keys missing from or extra in `ja_jp.json` (vs `en_us.json` in the same directory) across `common/shared-resources` and each `common/26.x/src/main/resources` copy. Defined in `gradle/lang-validation.gradle`
 
@@ -84,13 +80,6 @@ Supported versions:
 - `BuiltInRegistries.BLOCK.get()` returns `Optional<Reference<Block>>` (1.21.1 returns `Block` directly)
 - `BlockBehaviour.Properties` requires block ID via `setId(ResourceKey)` before construction
 - `Item.Properties` requires item ID via `setId(ResourceKey)` before construction
-- `FabricRecipeProvider` uses `createRecipeProvider()` pattern instead of `buildRecipes()`
-- `ShapedRecipeBuilder.shaped()` takes `HolderGetter<Item>` as first param
-- Recipe `save()` uses `ResourceKey<Recipe<?>>` instead of `ResourceLocation`
-
-**1.21.4+:**
-- Model datagen API was reorganized (`net.minecraft.data.models` package removed)
-- Datagen code exists only for 1.21.1 and 1.21.3; later versions share generated resources
 
 **1.21.10+:**
 - `pack.mcmeta` uses `min_format`/`max_format` instead of `pack_format`
@@ -153,7 +142,5 @@ Changelog is taken from `changelog-{version}.md` if present, otherwise the match
 ## Resources Location
 
 - Assets: `common/{version}/src/main/resources/assets/justblockshapes/`
-- Generated assets: `common/{version}/src/main/generated/assets/justblockshapes/`
-- Generated data: `common/{version}/src/main/generated/data/`
 - Mixin config: `common/{version}/src/main/resources/justblockshapes.mixins.json`
 - Access widener: `common/{version}/src/main/resources/justblockshapes.accesswidener`
