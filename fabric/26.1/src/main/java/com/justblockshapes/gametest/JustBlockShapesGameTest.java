@@ -42,6 +42,11 @@ public class JustBlockShapesGameTest {
         JustBlockShapesGameTestLogic.blocksCanBePlaced(helper);
     }
 
+    @GameTest
+    public void vanillaProvidedVariantsHaveNoRecipes(GameTestHelper helper) {
+        JustBlockShapesGameTestLogic.vanillaProvidedVariantsHaveNoRecipes(helper);
+    }
+
     // The block atlas collects sprites through listResources(), so door handle
     // textures must be listed there (not only served by getResource()).
     @GameTest

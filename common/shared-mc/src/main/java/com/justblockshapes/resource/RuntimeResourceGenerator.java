@@ -45,9 +45,11 @@ public class RuntimeResourceGenerator {
                 generateItemModel(pack, blockId, variant, texture, handleTexture);
                 generateItemDefinition(pack, blockId);
                 generateLootTable(pack, blockId, variant);
-                generateVanillaRecipes(pack, blockId, variant, baseItem);
-                generateAdvancement(pack, blockId, baseItem);
-                generateAdvancement(pack, blockId + "_stonecutting", baseItem);
+                if (!Compat.isVanillaBlock(blockId)) {
+                    generateVanillaRecipes(pack, blockId, variant, baseItem);
+                    generateAdvancement(pack, blockId, baseItem);
+                    generateAdvancement(pack, blockId + "_stonecutting", baseItem);
+                }
 
                 // Collect for tags
                 String tagName = variantTagName(variant);

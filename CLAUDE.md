@@ -105,10 +105,11 @@ Supported versions:
 
 **26.4:**
 - `BlockSetType.OAK` removed. Vanilla wood blocks share `BlockSetType.DEFAULT_WOOD`
-- Vanilla added `calcite_stairs`/`calcite_slab`/`calcite_wall`, which this mod also provides (tuff ones have overlapped since 1.21). 26.4 code keeps the mod blocks registered (existing worlds) but skips their recipes and creative tab entries when `Compat.isVanillaBlock(id)` is true
+- Vanilla added `calcite_stairs`/`calcite_slab`/`calcite_wall`, which this mod also provides (tuff ones overlap since 1.21, see "1.21.1 vs 1.20.1"). 26.4 code keeps the mod blocks registered (existing worlds) but skips their recipes and creative tab entries when `Compat.isVanillaBlock(id)` is true
 - Fabric Loom 1.16.3 fails on 26.4's `-mojang` suffixed LWJGL version (`NumberFormatException: "3-mojang"` in `LWJGL3UpgradeLibraryProcessor`). Loom 1.17+ needs Gradle on a Java 25 JVM (1.19+ also needs Gradle 9.8+), so `fabric/26.4/build.gradle` replaces that processor with a no-op instead
 
 **1.21.1 vs 1.20.1:**
+- Vanilla 1.21 added `tuff_stairs`/`tuff_slab`/`tuff_wall`, which this mod provides for 1.20.1. On 1.21.1+ the mod blocks stay registered (existing worlds) but `RuntimeResourceGenerator` and each platform's creative tab code skip them via `Compat.isVanillaBlock(id)`. Use the same check when vanilla adds another variant the mod already has
 - ResourceLocation: 1.21 uses `fromNamespaceAndPath()`, 1.20.1 uses constructor
 - StairBlock: 1.21 constructor is protected (needs access widener)
 

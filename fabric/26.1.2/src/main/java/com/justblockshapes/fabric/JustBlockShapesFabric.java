@@ -39,8 +39,9 @@ public class JustBlockShapesFabric implements ModInitializer {
         }
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(output -> {
-            for (Block block : ModBlocks.getRegisteredBlocks().values()) {
-                output.accept(block);
+            for (var entry : ModBlocks.getRegisteredBlocks().entrySet()) {
+                if (Compat.isVanillaBlock(entry.getKey())) continue;
+                output.accept(entry.getValue());
             }
         });
     }

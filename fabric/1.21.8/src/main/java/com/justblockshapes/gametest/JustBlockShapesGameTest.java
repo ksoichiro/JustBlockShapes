@@ -24,4 +24,9 @@ public class JustBlockShapesGameTest {
     public void blocksCanBePlaced(GameTestHelper helper) {
         JustBlockShapesGameTestLogic.blocksCanBePlaced(helper);
     }
+
+    @GameTest
+    public void vanillaProvidedVariantsHaveNoRecipes(GameTestHelper helper) {
+        JustBlockShapesGameTestLogic.vanillaProvidedVariantsHaveNoRecipes(helper);
+    }
 }

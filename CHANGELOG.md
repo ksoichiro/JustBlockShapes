@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - On Minecraft 26.4, the calcite and tuff stairs, slabs and walls from this mod no longer have recipes or creative tab entries, because vanilla provides them. Blocks already placed in existing worlds are kept
+- On Minecraft 1.21.1 to 26.3, the tuff stairs, slab and wall from this mod no longer have recipes or creative tab entries, because vanilla provides them since 1.21. Blocks already placed in existing worlds are kept. Minecraft 1.20.1 is unchanged
 
 ## [0.5.0] - 2026-12-02
 

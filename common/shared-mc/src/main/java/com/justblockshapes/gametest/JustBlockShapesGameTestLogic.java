@@ -1,5 +1,7 @@
 package com.justblockshapes.gametest;
 
+import com.justblockshapes.Compat;
+import com.justblockshapes.JustBlockShapes;
 import com.justblockshapes.ModBlocks;
 import com.justblockshapes.ModBlocks.BlockEntry;
 import com.justblockshapes.ModBlocks.VariantType;
@@ -14,6 +16,11 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.WallBlock;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 public class JustBlockShapesGameTestLogic {
 
@@ -92,6 +99,34 @@ public class JustBlockShapesGameTestLogic {
         }
         if (placed == 0) {
             throw new RuntimeException("No blocks were placed");
+        }
+        helper.succeed();
+    }
+
+    // Variants vanilla also provides (tuff stairs/slab/wall since 1.21) stay registered for
+    // existing worlds but must not get recipes that compete with the vanilla ones.
+    // Reads the loaded resources instead of RecipeManager, whose lookup API differs per version.
+    public static void vanillaProvidedVariantsHaveNoRecipes(GameTestHelper helper) {
+        Set<String> recipePaths = new HashSet<>();
+        helper.getLevel().getServer().getResourceManager()
+            .listResources("recipe", location -> location.getNamespace().equals(JustBlockShapes.MOD_ID))
+            .keySet()
+            .forEach(location -> recipePaths.add(location.getPath()));
+        List<String> vanillaProvided = new ArrayList<>();
+        for (String id : ModBlocks.getRegisteredBlocks().keySet()) {
+            boolean vanilla = Compat.isVanillaBlock(id);
+            if (vanilla) {
+                vanillaProvided.add(id);
+            }
+            for (String recipeId : List.of(id, id + "_stonecutting")) {
+                boolean present = recipePaths.contains("recipe/" + recipeId + ".json");
+                if (present == vanilla) {
+                    throw new RuntimeException("Recipe " + recipeId + (vanilla ? " should not exist" : " is missing"));
+                }
+            }
+        }
+        if (!vanillaProvided.contains("tuff_stairs")) {
+            throw new RuntimeException("tuff_stairs should be detected as vanilla-provided, got " + vanillaProvided);
         }
         helper.succeed();
     }
