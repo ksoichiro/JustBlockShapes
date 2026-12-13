@@ -39,6 +39,10 @@ sourceSets {
 tasks.named('compileJava') {
     dependsOn configurations.commonJava
     source configurations.commonJava
+    // commonJava exports only common's srcDirs, so the shared GameTest logic must be added here
+    source fileTree(rootProject.file('common/shared-mc/src/main/java')) {
+        include 'com/justblockshapes/gametest/**'
+    }
 }
 
 tasks.named('processResources') {
