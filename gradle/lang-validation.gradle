@@ -1,0 +1,64 @@
+// Language file validation.
+//
+// Lang files are hand-maintained, so a block added to en_us.json can easily
+// miss its ja_jp.json entry. validateLangParity compares every locale file
+// with the en_us.json in the same directory and fails on any key that one
+// side has and the other lacks.
+//
+// Checked directories:
+//   common/shared-resources/assets/justblockshapes/lang  (1.x versions)
+//   common/*/src/main/resources/assets/justblockshapes/lang  (26.x keep their own copies)
+
+import groovy.json.JsonSlurper
+
+tasks.register('validateLangParity') {
+    group = 'verification'
+    description = 'Verify every lang file shares keys with en_us.json in the same directory'
+
+    def rootDir = rootProject.projectDir
+    def modId = 'justblockshapes'
+
+    doLast {
+        def jsonSlurper = new JsonSlurper()
+        def errors = []
+        def relPath = { File f -> rootDir.toPath().relativize(f.toPath()).toString() }
+
+        def commonDir = new File(rootDir, 'common')
+        def langDirs = [new File(commonDir, "shared-resources/assets/${modId}/lang")]
+        langDirs.addAll((commonDir.listFiles() ?: [])
+                .collect { new File(it, "src/main/resources/assets/${modId}/lang") })
+        langDirs = langDirs.findAll { it.isDirectory() }.sort { it.path }
+        if (langDirs.isEmpty()) {
+            throw new GradleException('validateLangParity: no lang directory found under common/')
+        }
+
+        int localeFiles = 0
+        langDirs.each { File dir ->
+            def reference = new File(dir, 'en_us.json')
+            if (!reference.exists()) {
+                errors << "${relPath(dir)}: en_us.json not found"
+                return
+            }
+            def referenceKeys = (jsonSlurper.parse(reference, 'UTF-8') as Map).keySet()
+            dir.listFiles().findAll { it.name.endsWith('.json') && it.name != 'en_us.json' }
+                    .sort { it.name }
+                    .each { File localeFile ->
+                        localeFiles++
+                        def keys = (jsonSlurper.parse(localeFile, 'UTF-8') as Map).keySet()
+                        (referenceKeys - keys).sort().each {
+                            errors << "${relPath(localeFile)}: missing key '${it}' present in en_us.json"
+                        }
+                        (keys - referenceKeys).sort().each {
+                            errors << "${relPath(localeFile)}: extra key '${it}' absent from en_us.json"
+                        }
+                    }
+        }
+
+        if (errors.isEmpty()) {
+            logger.lifecycle("Lang parity validation passed: ${localeFiles} locale file(s) across ${langDirs.size()} lang director(ies) checked against en_us.json.")
+        } else {
+            errors.each { logger.error("  ERROR: ${it}") }
+            throw new GradleException("Lang parity validation failed with ${errors.size()} error(s)")
+        }
+    }
+}
