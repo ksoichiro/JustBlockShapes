@@ -17,6 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - On Minecraft 26.4, the calcite and tuff stairs, slabs and walls from this mod no longer have recipes or creative tab entries, because vanilla provides them. Blocks already placed in existing worlds are kept
 - On Minecraft 1.21.1 to 26.3, the tuff stairs, slab and wall from this mod no longer have recipes or creative tab entries, because vanilla provides them since 1.21. Blocks already placed in existing worlds are kept. Minecraft 1.20.1 is unchanged
+- Doors, trapdoors and fence gates now open and close with the iron door and iron trapdoor sounds, like vanilla's stone-material blocks, instead of the wooden ones
+
+### Fixed
+
+- Doors, trapdoors, fence gates, buttons and pressure plates now use the base block's sound when placed, broken or walked on, instead of the oak or stone sound
 
 ## [0.5.0] - 2026-12-02
 

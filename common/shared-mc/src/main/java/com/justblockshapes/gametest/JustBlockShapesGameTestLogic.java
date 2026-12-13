@@ -110,6 +110,30 @@ public class JustBlockShapesGameTestLogic {
         helper.succeed();
     }
 
+    // Door, trapdoor, fence gate, button and pressure plate constructors overwrite the sound
+    // copied from the base block with their set type's, so the set type must carry it.
+    public static void variantSoundsMatchBaseBlock(GameTestHelper helper) {
+        var registered = ModBlocks.getRegisteredBlocks();
+        List<String> mismatches = new ArrayList<>();
+        for (BlockEntry entry : ModBlocks.getBlockEntries()) {
+            if (ModBlocks.isSkipped(entry.baseBlockId())) {
+                continue;
+            }
+            Object baseSound = Compat.soundOf(Compat.getBlock(Compat.resourceLocation("minecraft", entry.baseBlockId())));
+            for (VariantType variant : entry.variants()) {
+                String id = ModBlocks.variantBlockId(entry.baseBlockId(), variant);
+                Object sound = Compat.soundOf(registered.get(id));
+                if (baseSound == null || !baseSound.equals(sound)) {
+                    mismatches.add(id + " (" + sound + " vs " + baseSound + ")");
+                }
+            }
+        }
+        if (!mismatches.isEmpty()) {
+            throw new RuntimeException("Variant sound differs from base block: " + mismatches);
+        }
+        helper.succeed();
+    }
+
     // Variants vanilla also provides (tuff stairs/slab/wall since 1.21) stay registered for
     // existing worlds but must not get recipes that compete with the vanilla ones.
     // Reads the loaded resources instead of RecipeManager, whose lookup API differs per version.
