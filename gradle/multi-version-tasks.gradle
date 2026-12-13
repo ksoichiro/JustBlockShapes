@@ -134,6 +134,7 @@ tasks.register('buildAll') {
 tasks.register('release') {
     group = taskGroup
     description = "Clean, build all versions, and collect release JARs"
+    dependsOn 'validateLangParity'
 
     doLast {
         ['cleanAll', 'buildAll', 'collectJars'].each { taskName ->

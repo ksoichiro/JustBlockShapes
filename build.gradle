@@ -115,6 +115,9 @@ subprojects {
 // Multi-version build tasks (cleanAll, buildAll, etc.)
 apply from: 'gradle/multi-version-tasks.gradle'
 
+// Lang file validation (en_us.json / ja_jp.json key parity)
+apply from: 'gradle/lang-validation.gradle'
+
 // Release tasks (releaseModrinth, releaseCurseForge) come from the
 // minecraft-mod-gradle-scripts submodule at gradle/shared.
 if (!file('gradle/shared/release-modrinth.gradle').exists()) {
