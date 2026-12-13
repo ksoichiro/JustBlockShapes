@@ -40,8 +40,9 @@ public class JustBlockShapesFabric implements ModInitializer {
         }
 
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(entries -> {
-            for (Block block : ModBlocks.getRegisteredBlocks().values()) {
-                entries.accept(block);
+            for (var entry : ModBlocks.getRegisteredBlocks().entrySet()) {
+                if (Compat.isVanillaBlock(entry.getKey())) continue;
+                entries.accept(entry.getValue());
             }
         });
     }

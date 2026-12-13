@@ -42,6 +42,16 @@ public class Compat {
         return BuiltInRegistries.BLOCK.get(id);
     }
 
+    /**
+     * Whether vanilla itself registers a block with this ID. The mod adds tuff stairs, slab and
+     * wall for 1.20.1, but vanilla has them since 1.21. The mod's block stays registered so
+     * worlds that already contain it keep it, but it is left out of recipes and the creative tab
+     * so players get the vanilla one.
+     */
+    public static boolean isVanillaBlock(String blockId) {
+        return tryGetBlock(resourceLocation("minecraft", blockId)) != null;
+    }
+
     public static BlockBehaviour.Properties withBlockId(BlockBehaviour.Properties props, String namespace, String blockId) {
         return props;
     }

@@ -87,8 +87,9 @@ public class JustBlockShapesForge {
         @SubscribeEvent
         public static void addCreative(BuildCreativeModeTabContentsEvent event) {
             if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
-                for (Block block : ModBlocks.getRegisteredBlocks().values()) {
-                    event.accept(block);
+                for (var entry : ModBlocks.getRegisteredBlocks().entrySet()) {
+                    if (Compat.isVanillaBlock(entry.getKey())) continue;
+                    event.accept(entry.getValue());
                 }
             }
         }

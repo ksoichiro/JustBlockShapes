@@ -25,4 +25,9 @@ public class JustBlockShapesGameTest implements FabricGameTest {
     public void blocksCanBePlaced(GameTestHelper helper) {
         JustBlockShapesGameTestLogic.blocksCanBePlaced(helper);
     }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void vanillaProvidedVariantsHaveNoRecipes(GameTestHelper helper) {
+        JustBlockShapesGameTestLogic.vanillaProvidedVariantsHaveNoRecipes(helper);
+    }
 }
