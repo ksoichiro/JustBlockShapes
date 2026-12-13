@@ -9,6 +9,10 @@ neoForge {
         client {
             client()
         }
+        gameTest {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'justblockshapes'
+        }
     }
 
     mods {
