@@ -7,6 +7,14 @@ import com.justblockshapes.resource.InMemoryResourcePack;
 import com.justblockshapes.resource.RuntimeResourceGenerator;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -103,5 +111,52 @@ public class JustBlockShapesGameTest {
             throw new RuntimeException("calcite_stairs should be detected as vanilla-provided, got " + duplicates);
         }
         helper.succeed();
+    }
+
+    // 26.3 changed the loot table JSON format and silently ignores the old keys, so check that the
+    // generated tables keep their conditions: only the lower door half drops, double slabs drop 2.
+    @GameTest
+    public void lootTablesApplyConditionsAndModifiers(GameTestHelper helper) {
+        var registered = ModBlocks.getRegisteredBlocks();
+        BlockPos pos = helper.absolutePos(new BlockPos(0, 1, 0));
+        int checked = 0;
+        for (var entry : registered.entrySet()) {
+            String id = entry.getKey();
+            Block block = entry.getValue();
+            if (block instanceof DoorBlock) {
+                assertDropCount(helper, id + " lower half",
+                    block.defaultBlockState().setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER), pos, block, 1);
+                assertDropCount(helper, id + " upper half",
+                    block.defaultBlockState().setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER), pos, block, 0);
+                checked++;
+            } else if (block instanceof SlabBlock) {
+                assertDropCount(helper, id + " single",
+                    block.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM), pos, block, 1);
+                assertDropCount(helper, id + " double",
+                    block.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.DOUBLE), pos, block, 2);
+                checked++;
+            } else {
+                assertDropCount(helper, id, block.defaultBlockState(), pos, block, 1);
+            }
+        }
+        if (checked == 0) {
+            throw new RuntimeException("No doors or slabs were checked");
+        }
+        helper.succeed();
+    }
+
+    private static void assertDropCount(GameTestHelper helper, String label, BlockState state, BlockPos pos,
+                                        Block block, int expected) {
+        List<ItemStack> drops = Block.getDrops(state, helper.getLevel(), pos, null, null, ItemStack.EMPTY);
+        int count = 0;
+        for (ItemStack stack : drops) {
+            if (!stack.is(block.asItem())) {
+                throw new RuntimeException(label + " dropped unexpected item " + stack);
+            }
+            count += stack.getCount();
+        }
+        if (count != expected) {
+            throw new RuntimeException(label + " dropped " + count + " items, expected " + expected);
+        }
     }
 }
