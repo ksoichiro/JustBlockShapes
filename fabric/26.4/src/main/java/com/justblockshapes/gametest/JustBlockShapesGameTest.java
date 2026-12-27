@@ -58,6 +58,11 @@ public class JustBlockShapesGameTest {
         JustBlockShapesGameTestLogic.variantSoundsMatchBaseBlock(helper);
     }
 
+    @GameTest
+    public void runtimePacksAreCompatible(GameTestHelper helper) {
+        JustBlockShapesGameTestLogic.runtimePacksAreCompatible(helper);
+    }
+
     // The block atlas collects sprites through listResources(), so door handle
     // textures must be listed there (not only served by getResource()).
     @GameTest

@@ -56,6 +56,11 @@ public class JustBlockShapesGameTest {
     }
 
     @GameTest
+    public void runtimePacksAreCompatible(GameTestHelper helper) {
+        JustBlockShapesGameTestLogic.runtimePacksAreCompatible(helper);
+    }
+
+    @GameTest
     public void vanillaProvidedVariantsHaveNoRecipes(GameTestHelper helper) {
         JustBlockShapesGameTestLogic.vanillaProvidedVariantsHaveNoRecipes(helper);
     }
