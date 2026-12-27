@@ -81,14 +81,14 @@ Supported versions:
 - `BlockBehaviour.Properties` requires block ID via `setId(ResourceKey)` before construction
 - `Item.Properties` requires item ID via `setId(ResourceKey)` before construction
 
-**1.21.10+:**
-- `pack.mcmeta` uses `min_format`/`max_format` instead of `pack_format`
+**`pack.mcmeta` (1.21+):**
+- One `pack.mcmeta` serves as both resource pack and data pack metadata, so its range must cover the resource format (`pack_format` in props) and the data format (`pack_format_data`). Take both from `pack_version` in the client jar's `version.json` for each version. Do not copy them from another version
+- 1.21.1–1.21.8: `pack_format` plus `supported_formats`
+- 1.21.9–1.21.11: `min_format`/`max_format` with a lower bound of 64, plus `supported_formats` and `pack_format`. A lower bound of 65–81 (the real resource format is 69 or 75) cannot load on both sides: the resource side rejects `supported_formats` when the minimum is above 64, the data side requires it when the minimum is 81 or below. Props hold major versions only here
+- 26.x: `min_format`/`max_format` only, e.g. `[97, 1]` to `[121, 0]` for 26.3
 
 **1.21.11:**
 - `ResourceLocation` renamed to `Identifier`
-
-**26.x:**
-- One `pack.mcmeta` serves as both resource pack and data pack metadata, so its range runs from the resource format (`pack_format` in props, e.g. `[97, 1]` for 26.3) to the data format (`pack_format_data`, e.g. `[121, 0]`). Take both from `pack_version` in the client jar's `version.json` for each version. Do not copy them from another version
 
 **26.3:**
 - `Pack.ResourcesSupplier` methods `openPrimary`/`openFull` replaced by `openMetadata(PackLocationInfo)` (returns `PackMetadataResources`) and `openResources(PackLocationInfo, Metadata)` (returns `Stream<PackResources>`)
