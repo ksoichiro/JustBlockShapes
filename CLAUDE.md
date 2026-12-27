@@ -87,6 +87,9 @@ Supported versions:
 **1.21.11:**
 - `ResourceLocation` renamed to `Identifier`
 
+**26.x:**
+- One `pack.mcmeta` serves as both resource pack and data pack metadata, so its range runs from the resource format (`pack_format` in props, e.g. `[97, 1]` for 26.3) to the data format (`pack_format_data`, e.g. `[121, 0]`). Take both from `pack_version` in the client jar's `version.json` for each version. Do not copy them from another version
+
 **26.3:**
 - `Pack.ResourcesSupplier` methods `openPrimary`/`openFull` replaced by `openMetadata(PackLocationInfo)` (returns `PackMetadataResources`) and `openResources(PackLocationInfo, Metadata)` (returns `Stream<PackResources>`)
 - `minecraft:recipe_unlocked` advancement trigger condition key renamed `recipe` → `recipes` (old key fails registry loading)
