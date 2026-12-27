@@ -11,6 +11,7 @@ import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.metadata.MetadataSectionType;
 import net.minecraft.server.packs.metadata.pack.PackMetadataSection;
+import net.minecraft.util.InclusiveRange;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.StairBlock;
@@ -156,11 +157,13 @@ public class Compat {
             @Override
             public <T> T getMetadataSection(MetadataSectionType<T> type) throws IOException {
                 if (type == PackMetadataSection.TYPE) {
-                    int packFormat = SharedConstants.getCurrentVersion().getPackVersion(PackType.CLIENT_RESOURCES);
+                    // One section type covers assets and data here, so declare a range spanning both formats
+                    int resourceFormat = SharedConstants.getCurrentVersion().getPackVersion(PackType.CLIENT_RESOURCES);
+                    int dataFormat = SharedConstants.getCurrentVersion().getPackVersion(PackType.SERVER_DATA);
                     return (T) new PackMetadataSection(
                         Component.literal("JustBlockShapes compat resources"),
-                        packFormat,
-                        Optional.empty()
+                        resourceFormat,
+                        Optional.of(new InclusiveRange<>(resourceFormat, dataFormat))
                     );
                 }
                 return null;

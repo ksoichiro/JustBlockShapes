@@ -158,7 +158,9 @@ public class Compat {
             public <T> T getMetadataSection(MetadataSectionType<T> type) throws IOException {
                 if (type == PackMetadataSection.CLIENT_TYPE
                     || type == PackMetadataSection.SERVER_TYPE) {
-                    PackFormat format = SharedConstants.getCurrentVersion().packVersion(PackType.CLIENT_RESOURCES);
+                    PackType packType = type == PackMetadataSection.SERVER_TYPE
+                        ? PackType.SERVER_DATA : PackType.CLIENT_RESOURCES;
+                    PackFormat format = SharedConstants.getCurrentVersion().packVersion(packType);
                     return (T) new PackMetadataSection(
                         Component.literal("JustBlockShapes compat resources"),
                         new InclusiveRange<>(format)

@@ -5,8 +5,15 @@ import com.justblockshapes.JustBlockShapes;
 import com.justblockshapes.ModBlocks;
 import com.justblockshapes.ModBlocks.BlockEntry;
 import com.justblockshapes.ModBlocks.VariantType;
+import com.justblockshapes.resource.InMemoryResourcePack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.PackLocationInfo;
+import net.minecraft.server.packs.PackSelectionConfig;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceBlock;
@@ -17,9 +24,11 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.WallBlock;
 
+import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 public class JustBlockShapesGameTestLogic {
@@ -158,6 +167,31 @@ public class JustBlockShapesGameTestLogic {
         }
         if (!vanillaProvided.contains("tuff_stairs")) {
             throw new RuntimeException("tuff_stairs should be detected as vanilla-provided, got " + vanillaProvided);
+        }
+        helper.succeed();
+    }
+
+    // The same pack class serves assets and data, whose pack formats differ. An incompatible pack
+    // still loads because it is required, so nothing else would reveal a wrong format.
+    public static void runtimePacksAreCompatible(GameTestHelper helper) {
+        PackLocationInfo locationInfo = new PackLocationInfo(
+            "justblockshapes_gametest", Component.literal("gametest"), PackSource.BUILT_IN, Optional.empty());
+        InMemoryResourcePack resources = Compat.createInMemoryResourcePack(locationInfo);
+        // ResourcesSupplier's methods differ since 26.3. Reading the metadata only calls the one that
+        // opens the pack, so a proxy returning the pack covers every version.
+        Pack.ResourcesSupplier supplier = (Pack.ResourcesSupplier) Proxy.newProxyInstance(
+            Pack.ResourcesSupplier.class.getClassLoader(),
+            new Class<?>[] {Pack.ResourcesSupplier.class},
+            (proxy, method, args) -> resources);
+        for (PackType type : PackType.values()) {
+            Pack pack = Pack.readMetaAndCreate(locationInfo, supplier, type,
+                new PackSelectionConfig(true, Pack.Position.TOP, false));
+            if (pack == null) {
+                throw new RuntimeException("No pack metadata for " + type);
+            }
+            if (!pack.getCompatibility().isCompatible()) {
+                throw new RuntimeException("Runtime pack is " + pack.getCompatibility() + " for " + type);
+            }
         }
         helper.succeed();
     }
