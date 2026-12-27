@@ -1,7 +1,9 @@
 {
   "pack": {
     "description": "Just Block Shapes Mod Resources",
-    "min_format": ${pack_format},
-    "max_format": ${pack_format}
+    "pack_format": ${pack_format},
+    "supported_formats": [64, ${pack_format_data}],
+    "min_format": 64,
+    "max_format": ${pack_format_data}
   }
 }
