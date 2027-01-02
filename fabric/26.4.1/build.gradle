@@ -1,0 +1,100 @@
+import net.fabricmc.loom.configuration.providers.minecraft.library.LibraryProcessor
+import net.fabricmc.loom.configuration.providers.minecraft.library.LibraryProcessorManager
+
+plugins {
+    id 'net.fabricmc.fabric-loom'
+}
+
+class SkippedLibraryProcessor extends LibraryProcessor {
+    SkippedLibraryProcessor(platform, context) {
+        super(platform, context)
+    }
+
+    @Override
+    LibraryProcessor.ApplicationResult getApplicationResult() {
+        return LibraryProcessor.ApplicationResult.DONT_APPLY
+    }
+}
+
+configurations {
+    commonJava {
+        canBeResolved = true
+    }
+    commonResources {
+        canBeResolved = true
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+    compileOnly project(':common')
+
+    commonJava project(path: ':common', configuration: 'commonJava')
+    commonResources project(path: ':common', configuration: 'commonResources')
+}
+
+sourceSets.main {
+    java {
+        srcDir rootProject.file('common/shared/src/main/java')
+    }
+}
+
+tasks.named('compileJava') {
+    dependsOn configurations.commonJava
+    source configurations.commonJava
+    // commonJava exports only common's srcDirs, so the shared GameTest logic must be added here
+    source fileTree(rootProject.file('common/shared-mc/src/main/java')) {
+        include 'com/justblockshapes/gametest/**'
+    }
+}
+
+tasks.named('processResources') {
+    dependsOn configurations.commonResources
+    from configurations.commonResources
+
+    filesMatching('fabric.mod.json') {
+        expand(
+            version: mod_version,
+            minecraft_version: minecraft_version,
+            fabric_loader_version: fabric_loader_version,
+        )
+    }
+}
+
+// Loom 1.16.3's LWJGL3 upgrade processor parses the LWJGL version as plain integers and fails
+// on 26.4's "-mojang" suffixed LWJGL version (NumberFormatException: "3-mojang"). Newer Loom
+// releases require running Gradle on Java 25, which the rest of the build does not do yet.
+// 26.4 already ships a Java 19+ compatible LWJGL, so this processor would not change
+// anything and is replaced with a no-op.
+loom.libraryProcessors.set(LibraryProcessorManager.DEFAULT_LIBRARY_PROCESSORS.collect { factory ->
+    { platform, context ->
+        def processor = factory.apply(platform, context)
+        processor.class.simpleName == 'LWJGL3UpgradeLibraryProcessor'
+            ? new SkippedLibraryProcessor(platform, context)
+            : processor
+    } as LibraryProcessorManager.LibraryProcessorFactory
+})
+
+loom {
+    runs {
+        gameTest {
+            server()
+            runDir("run")
+            vmArg "-Dfabric-api.gametest"
+        }
+    }
+}
+
+jar {
+    archiveBaseName = rootProject.archives_name
+    archiveVersion = "${rootProject.mod_version}+${minecraft_version}-fabric"
+    archiveClassifier = null
+}
+
+sourcesJar {
+    archiveBaseName = rootProject.archives_name
+    archiveVersion = "${rootProject.mod_version}+${minecraft_version}-fabric"
+}
